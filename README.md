@@ -634,7 +634,7 @@ local Tabs = {
     Main = Window:AddTab({Title = "Tracker", Icon = "radio"}),
     Settings = Window:AddTab({Title = "Settings", Icon = "settings"})
 }
-local running, enabled, busy = true, false, false
+local running, enabled, busy = true, true, false
 local description, draft = "", ""
 local sessionBag, inventoryMessage
 local autoDumped = false
@@ -863,7 +863,7 @@ local function queueSend()
         if running then send() end
     end)
 end
-local toggle = Tabs.Main:AddToggle("AutoTrack", {Title = "Auto Track", Default = false})
+local toggle = Tabs.Main:AddToggle("AutoTrack", {Title = "Auto Track", Default = enabled})
 toggle:OnChanged(function(value)
     enabled = value == true
     queueSend()
@@ -994,3 +994,6 @@ task.spawn(function()
     end
     if running then env.SEASHOP_AA_STOP() end
 end)
+
+
+
